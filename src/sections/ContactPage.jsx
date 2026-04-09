@@ -142,14 +142,14 @@ const ContactPage = () => {
       {/* --- Styles --- */}
       <style>{`
         .contact-page {
-          --cp-primary: var(--primary-color, #f43f5e);
-          --cp-secondary: var(--secondary-color, #fb7185);
-          --cp-bg: var(--bg-dark, #ffffff);
-          --cp-bg2: var(--bg-accent, #f1f5f9);
-          --cp-card: var(--bg-card, #fafafa);
-          --cp-border: var(--border, rgba(0,0,0,0.08));
-          --cp-gray: var(--text-gray, #475569);
-          --cp-white: var(--text-white, #0f172a);
+          --cp-primary: var(--primary);
+          --cp-secondary: var(--secondary);
+          --cp-bg: var(--bg-main);
+          --cp-bg2: var(--bg-accent);
+          --cp-card: var(--bg-card);
+          --cp-border: var(--border);
+          --cp-gray: var(--text-secondary);
+          --cp-white: var(--text-primary);
           font-family: 'Poppins', sans-serif;
           background: var(--cp-bg);
           color: var(--cp-white);
@@ -182,14 +182,32 @@ const ContactPage = () => {
 
         /* Form */
         .cp-form-container { background: var(--cp-card); padding: 50px; border-radius: 24px; border: 1px solid var(--cp-border); }
-        .cp-input { background: #1a1a1a; border: 1px solid #333; color: white; padding: 15px 20px; border-radius: 12px; font-size: 0.9rem; }
-        .cp-input:focus { background: #222; border-color: var(--cp-primary); color: white; box-shadow: none; }
-        .cp-select { cursor: pointer; color: #777; }
-        .cp-submit-btn { background: var(--cp-primary); border: none; padding: 15px 35px; border-radius: 50px; font-weight: 600; transition: all 0.3s; }
-        .cp-submit-btn:hover { background: white; color: var(--cp-primary); transform: translateY(-3px); }
+        .cp-input { 
+          background: var(--cp-bg2); 
+          border: 1px solid var(--cp-border); 
+          color: var(--cp-white); 
+          padding: 15px 20px; 
+          border-radius: 12px; 
+          font-size: 0.9rem; 
+          transition: all 0.3s ease;
+        }
+        .cp-input::placeholder {
+          color: var(--text-muted);
+          opacity: 0.8;
+        }
+        .cp-input:focus { 
+          background: white; 
+          border-color: var(--cp-primary); 
+          color: var(--cp-white); 
+          box-shadow: 0 0 0 4px rgba(244, 63, 94, 0.1); 
+          outline: none;
+        }
+        .cp-select { cursor: pointer; color: var(--text-muted); }
+        .cp-submit-btn { background: var(--cp-primary); border: none; padding: 15px 35px; border-radius: 50px; font-weight: 600; color: white; transition: all 0.3s; }
+        .cp-submit-btn:hover { background: var(--cp-white); color: white; transform: translateY(-3px); box-shadow: var(--shadow-lg); }
 
         /* Info */
-        .cp-sub-heading { font-family: 'Outfit', sans-serif; font-weight: 700; color: white; }
+        .cp-sub-heading { font-family: 'Outfit', sans-serif; font-weight: 700; color: var(--cp-white); }
         .cp-check-list { list-style: none; padding: 0; }
         .cp-check-list li { display: flex; align-items: center; gap: 10px; color: var(--cp-gray); margin-bottom: 12px; font-size: 0.95rem; }
         .cp-check { color: var(--cp-primary); }
