@@ -1,154 +1,95 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { motion } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
 
-const stats = [
-  { value: "10+", label: "Years of Experience" },
-  { value: "6k+", label: "Project Completed" },
-  { value: "12k+", label: "Happy Customers" }
+const experiences = [
+  { role: "Senior UI/UX Designer", company: "Creative Minds Studio", period: "2022 - Present" },
+  { role: "Lead Product Designer", company: "Innova Labs", period: "2020 - 2022" },
+  { role: "UI Designer", company: "Pixel Craft Agency", period: "2018 - 2020" },
+  { role: "Graphic Designer", company: "Artistic Solutions", period: "2017 - 2018" },
+  { role: "Junior UI/UX Designer", company: "DesignHub", period: "2016 - 2017" }
 ];
 
-const WhyHireMe = () => {
+const Experience = () => {
   return (
-    <section className="why-hire-section">
+    <section id="experience" className="experience-section">
       <Container>
-        <Row className="align-items-center">
-          <Col lg={6} className="mb-5 mb-lg-0">
-            <motion.div
-              initial={{ opacity: 0, x: -50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
+        <div className="section-header text-center mb-5 pb-4">
+          <div className="eyebrow">Professional Experience</div>
+          <h2 className="section-title">My Journey <br /><span className="text-gradient">Through The Years</span></h2>
+        </div>
+        
+        <div className="experience-list">
+          {experiences.map((exp, index) => (
+            <motion.div 
+              key={index}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              viewport={{ once: true }}
+              className="experience-item"
             >
-              <h2 className="display-4 fw-bold mb-4">Why <span className="text-highlight">Hire Me?</span></h2>
-              <p className="text-gray mb-5" style={{ fontSize: '1rem', lineHeight: '1.8' }}>
-                Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, ut amet feugiat lectus.
-              </p>
-              
-              <div className="whm-stats-card mb-5">
-                <Row className="text-center">
-                  {stats.map((stat, index) => (
-                    <Col key={index} xs={4} className="border-end border-secondary border-opacity-10 last-border-none">
-                      <h2 className="fw-800 mb-1 stat-val">{stat.value}</h2>
-                      <p className="text-muted small mb-0">{stat.label}</p>
-                    </Col>
-                  ))}
-                </Row>
-              </div>
-
-              <a href="#contact" className="btn-hire-me">
-                Hire Me <ArrowUpRight size={18} className="ms-2" />
-              </a>
+              <Row className="align-items-center">
+                <Col md={5}>
+                  <h3 className="fs-4 fw-800 mb-2 mb-md-0">{exp.role}</h3>
+                </Col>
+                <Col md={4}>
+                  <p className="text-secondary fs-5 mb-2 mb-md-0">{exp.company}</p>
+                </Col>
+                <Col md={3} className="text-md-end">
+                  <span className="period-badge">{exp.period}</span>
+                </Col>
+              </Row>
             </motion.div>
-          </Col>
-          <Col lg={6} className="text-center">
-            <motion.div
-              initial={{ opacity: 0, x: 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              transition={{ duration: 0.8 }}
-              className="whm-image-wrapper"
-            >
-              <div className="whm-circular-container">
-                <img 
-                  src="https://kits.roxthemes.com/saira/wp-content/uploads/elementor/thumbs/why-me-r4fsz7vrbfincxsykszffubz95weun8m2q906v18js.webp" 
-                  alt="Why Hire Me" 
-                  className="whm-main-img"
-                />
-              </div>
-              <div className="blob-tl"></div>
-              <div className="blob-br"></div>
-            </motion.div>
-          </Col>
-        </Row>
+          ))}
+        </div>
       </Container>
       <style>{`
-        .why-hire-section {
-          padding: 100px 0;
-          background-color: #0b0b0b;
+        .experience-section {
+          background-color: var(--bg-accent);
+          padding: 120px 0;
         }
-        .text-highlight {
-          color: var(--primary-color);
+        .experience-list {
+          max-width: 1000px;
+          margin: 0 auto;
         }
-        .whm-stats-card {
-          background-color: #0d0d14;
-          border: 1px solid #1a1a25;
-          border-radius: 16px;
-          padding: 30px 20px;
-        }
-        .stat-val {
-          font-family: 'Outfit', sans-serif;
-          font-size: 2.2rem;
-          color: white;
-        }
-        .whm-stats-card .col-xs-4:nth-child(2) .stat-val {
-          color: var(--primary-color);
-        }
-        .last-border-none:last-child {
-          border-right: none !important;
-        }
-        .btn-hire-me {
-          background-color: var(--primary-color);
-          color: white;
-          padding: 14px 40px;
-          border-radius: 50px;
-          font-weight: 700;
-          text-decoration: none;
-          display: inline-flex;
-          align-items: center;
+        .experience-item {
+          padding: 40px 0;
+          border-bottom: 1px solid var(--border);
           transition: all 0.3s ease;
         }
-        .btn-hire-me:hover {
-          background-color: white;
-          color: var(--primary-color);
-          transform: translateY(-3px);
+        .experience-item:last-child {
+          border-bottom: none;
         }
-        .whm-image-wrapper {
-          position: relative;
+        .experience-item:hover {
+          transform: translateX(10px);
+        }
+        .experience-item:hover h3 {
+          color: var(--primary);
+        }
+        .period-badge {
           display: inline-block;
-          margin-top: 20px;
+          padding: 8px 20px;
+          background: white;
+          border: 1px solid var(--border);
+          border-radius: 100px;
+          font-weight: 700;
+          font-size: 0.9rem;
+          color: var(--text-primary);
         }
-        .whm-circular-container {
-          width: 450px;
-          height: 450px;
-          border-radius: 50%;
-          border: 10px solid var(--primary-color);
-          overflow: hidden;
-          position: relative;
-          z-index: 2;
+        .experience-item:hover .period-badge {
+          background: var(--text-primary);
+          color: white;
+          border-color: var(--text-primary);
         }
-        .whm-main-img {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-        }
-        .blob-tl {
-          position: absolute;
-          width: 130px;
-          height: 130px;
-          background-color: var(--primary-color);
-          border-radius: 50%;
-          top: -10px;
-          left: -10px;
-          z-index: 1;
-        }
-        .blob-br {
-          position: absolute;
-          width: 100px;
-          height: 100px;
-          background-color: var(--secondary-color);
-          border-radius: 50%;
-          bottom: 40px;
-          right: -30px;
-          z-index: 3;
-        }
-        .fw-800 { font-weight: 800; }
-        @media (max-width: 991px) {
-          .whm-circular-container { width: 320px; height: 320px; }
-          .whm-image-wrapper { margin-top: 50px; }
+        @media (max-width: 767px) {
+          .experience-item { padding: 30px 0; }
+          .experience-item:hover { transform: none; }
         }
       `}</style>
     </section>
   );
 };
 
-export default WhyHireMe;
+export default Experience;
+

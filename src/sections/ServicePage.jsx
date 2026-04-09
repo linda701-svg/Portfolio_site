@@ -1,839 +1,378 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { Container, Row, Col, ProgressBar } from 'react-bootstrap';
-import { motion, useInView } from 'framer-motion';
-import { ArrowUpRight, Star, Quote, ChevronRight, ChevronLeft } from 'lucide-react';
+import React from 'react';
+import { Container, Row, Col } from 'react-bootstrap';
+import { motion } from 'framer-motion';
+import { 
+  ChevronRight, ArrowUpRight, Palette, Layout, Code, Monitor, 
+  Smartphone, Search, CheckCircle2, Star, Quote
+} from 'lucide-react';
 
-/* ───────────────── data ───────────────── */
+/* ─── Data ─── */
 const services = [
-  { title: "UI/ UX Design", image: "https://kits.roxthemes.com/saira/wp-content/uploads/elementor/thumbs/marketing-strategy-r4fsz7vud2gfbsbfn46p3p0uynztkhq6t72wwk7uts.jpg" },
-  { title: "Web Design", image: "https://kits.roxthemes.com/saira/wp-content/uploads/elementor/thumbs/Website-design-r4fsz7vud2gfbsbfn46p3p0uynztkhq6t72wwk7uts.jpg" },
-  { title: "Web Development", image: "https://kits.roxthemes.com/saira/wp-content/uploads/elementor/thumbs/Programing-r4fsz7vud2gfbsbfn46p3p0uynztkhq6t72wwk7uts.jpg" },
-  { title: "WordPress", image: "https://kits.roxthemes.com/saira/wp-content/uploads/elementor/thumbs/Website-design-r4fsz7vud2gfbsbfn46p3p0uynztkhq6t72wwk7uts.jpg" },
-  { title: "SEO", image: "https://kits.roxthemes.com/saira/wp-content/uploads/elementor/thumbs/erft-1-r4fsz7vud2gfbsbfn46p3p0uynztkhq6t72wwk7uts.webp" },
-  { title: "Digital Marketing", image: "https://kits.roxthemes.com/saira/wp-content/uploads/elementor/thumbs/Graphic-r4fsz7vud2gfbsbfn46p3p0uynztkhq6t72wwk7uts.jpg" },
+  {
+    title: 'UI Design',
+    desc: 'Molestie sed viverra turpis sit nulla id enim cras adipiscing elit vestibulum.',
+    image: 'https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/team-of-ui-ux-web-designer-are-working-together-to-2024-02-16-02-58-23-utc-1.jpg',
+    icon: <Palette size={32} />
+  },
+  {
+    title: 'Graphic Design',
+    desc: 'Molestie sed viverra turpis sit nulla id enim cras adipiscing elit vestibulum.',
+    image: 'https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/business-team-working-on-a-plan-2023-11-27-05-27-35-utc-1.jpg',
+    icon: <Layout size={32} />
+  },
+  {
+    title: 'Web Development',
+    desc: 'Molestie sed viverra turpis sit nulla id enim cras adipiscing elit vestibulum.',
+    image: 'https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/website-development-2023-11-27-05-15-23-utc-1.jpg',
+    icon: <Code size={32} />
+  }
 ];
 
-const stats = [
-  { value: 10, suffix: "+", label: "Years of Experience" },
-  { value: 6, suffix: "k", label: "Project Completed" },
-  { value: 12, suffix: "k", label: "Happy Customers" },
+
+
+const benefits = [
+  'Modern & Clean Design Patterns',
+  'Responsive across all devices',
+  'High-speed performance optimization',
+  'User-centric research & analysis',
+  'Scalable architecture for growth',
+  'Post-launch support & maintenance'
 ];
 
-const skills = [
-  { name: "Figma", level: 99, icon: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/figma.png" },
-  { name: "WordPress", level: 99, icon: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/wordpress.png" },
-  { name: "Web Development", level: 95, icon: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/app-development.png" },
-  { name: "Web Design", level: 97, icon: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/graphic-designer.png" },
-  { name: "Sketch", level: 93, icon: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/sketch.png" },
-  { name: "Xd", level: 99, icon: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/experience.png" },
-  { name: "Video Editing", level: 94, icon: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/montage.png" },
-  { name: "Mobile App", level: 90, icon: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/user-interface.png" },
-];
-
-const testimonials = [
-  { name: "Robert J.", role: "Ceo at Acme", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", image: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/avatar-3-150x150.png" },
-  { name: "Janica Z.", role: "Designation", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", image: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/avatar-1-150x150.png" },
-  { name: "Justin B.", role: "Designation", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", image: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/avatar-2-150x150.png" },
-  { name: "Robert J.", role: "Ceo at Acme", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", image: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/avatar-3-150x150.png" },
-  { name: "Janica Z.", role: "Designation", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", image: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/avatar-1-150x150.png" },
-  { name: "Justin B.", role: "Designation", text: "Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.", image: "https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/avatar-2-150x150.png" },
-];
-
-/* ───────────── Animated Counter ───────────── */
-const AnimatedCounter = ({ value, suffix }) => {
-  const [count, setCount] = useState(0);
-  const ref = useRef(null);
-  const isInView = useInView(ref, { once: true });
-
-  useEffect(() => {
-    if (!isInView) return;
-    let start = 0;
-    const duration = 2000;
-    const step = (timestamp) => {
-      if (!start) start = timestamp;
-      const progress = Math.min((timestamp - start) / duration, 1);
-      setCount(Math.floor(progress * value));
-      if (progress < 1) requestAnimationFrame(step);
-    };
-    requestAnimationFrame(step);
-  }, [isInView, value]);
-
-  return <span ref={ref}>{count}{suffix}</span>;
-};
-
-/* ───────────── Testimonial Carousel ───────────── */
-const TestimonialCarousel = () => {
-  const [currentSlide, setCurrentSlide] = useState(0);
-  const [slidesPerView, setSlidesPerView] = useState(3);
-
-  useEffect(() => {
-    const handleResize = () => {
-      if (window.innerWidth < 768) setSlidesPerView(1);
-      else if (window.innerWidth < 1024) setSlidesPerView(2);
-      else setSlidesPerView(3);
-    };
-    handleResize();
-    window.addEventListener('resize', handleResize);
-    return () => window.removeEventListener('resize', handleResize);
-  }, []);
-
-  const maxSlide = Math.max(0, testimonials.length - slidesPerView);
-  const next = () => setCurrentSlide((p) => Math.min(p + 1, maxSlide));
-  const prev = () => setCurrentSlide((p) => Math.max(p - 1, 0));
-
-  return (
-    <div className="sp-carousel-wrapper">
-      <div className="sp-carousel-track" style={{ transform: `translateX(-${currentSlide * (100 / slidesPerView)}%)` }}>
-        {testimonials.map((t, i) => (
-          <div key={i} className="sp-carousel-slide" style={{ flex: `0 0 ${100 / slidesPerView}%` }}>
-            <div className="sp-testimonial-card">
-              <div className="sp-stars">
-                {[...Array(5)].map((_, j) => <Star key={j} size={16} fill="#fcb900" stroke="#fcb900" />)}
-              </div>
-              <div className="sp-testimonial-body">
-                <div className="sp-testimonial-bio">
-                  <div className="sp-bio-details">
-                    <img src={t.image} alt={t.name} className="sp-avatar" />
-                    <span className="sp-profile-info">
-                      <strong>{t.name}</strong>
-                      <p>{t.role}</p>
-                    </span>
-                  </div>
-                  <Quote size={36} className="sp-quote-icon" />
-                </div>
-                <p className="sp-testimonial-text">"{t.text}"</p>
-              </div>
-            </div>
-          </div>
-        ))}
-      </div>
-      {maxSlide > 0 && (
-        <div className="sp-carousel-controls">
-          <button onClick={prev} disabled={currentSlide === 0} className="sp-carousel-btn" aria-label="Previous testimonial">
-            <ChevronLeft size={20} />
-          </button>
-          <div className="sp-carousel-dots">
-            {Array.from({ length: maxSlide + 1 }).map((_, i) => (
-              <button key={i} className={`sp-dot ${currentSlide === i ? 'active' : ''}`} onClick={() => setCurrentSlide(i)} aria-label={`Go to slide ${i + 1}`} />
-            ))}
-          </div>
-          <button onClick={next} disabled={currentSlide === maxSlide} className="sp-carousel-btn" aria-label="Next testimonial">
-            <ChevronRight size={20} />
-          </button>
-        </div>
-      )}
-    </div>
-  );
-};
+/* ─── Components ─── */
+const SectionHeading = ({ subtitle, title, centered = false }) => (
+  <div className={`mb-5 ${centered ? 'text-center' : ''}`}>
+    <div className="eyebrow">{subtitle}</div>
+    <h2 className="section-title">{title}</h2>
+  </div>
+);
 
 /* ═══════════════════════════════════════════════
-   SERVICE PAGE – Full dedicated page
+   SERVICE PAGE
    ═══════════════════════════════════════════════ */
-const ServicePage = () => {
-  return (
-    <div className="service-page">
+const ServicePage = () => (
+  <div className="service-page">
 
-      {/* ──────── 1. Page Header / Breadcrumb ──────── */}
-      <section className="sp-page-header">
-        <Container>
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
-            className="text-center"
-          >
-            <h1 className="sp-page-title">Services</h1>
-            <ul className="sp-breadcrumb">
-              <li><a href="/">Home</a></li>
-              <li className="sp-separator"><ChevronRight size={14} /></li>
-              <li className="sp-active">Services</li>
-            </ul>
-          </motion.div>
-        </Container>
-        <div className="sp-header-gradient-left" />
-        <div className="sp-header-gradient-right" />
-      </section>
+    {/* ── 1. Page Header ── */}
+    <section className="sp-header">
+      <div className="sp-glow sp-glow-l" />
+      <div className="sp-glow sp-glow-r" />
+      <Container>
+        <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }} className="text-center">
+          <h1 className="display-1 fw-bold mb-3">My Services</h1>
+          <ul className="sp-breadcrumb">
+            <li><a href="/">Home</a></li>
+            <li className="sp-sep"><ChevronRight size={14} /></li>
+            <li className="sp-active">Services</li>
+          </ul>
+        </motion.div>
+      </Container>
+    </section>
 
-      {/* ──────── 2. What Services I'm Providing ──────── */}
-      <section className="sp-services-section">
-        <Container>
-          <div className="text-center mb-5">
-            <motion.h2
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.6 }}
-              className="sp-section-heading"
-            >
-              What <span className="sp-highlight">Services</span> i'm providing
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="sp-subtitle"
-            >
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.
-            </motion.p>
-          </div>
-
-          <Row className="g-4">
-            {services.map((service, index) => (
-              <Col lg={4} md={6} key={index}>
-                <motion.div
-                  initial={{ opacity: 0, x: index % 3 === 0 ? -40 : index % 3 === 2 ? 40 : 0, y: index % 3 === 1 ? 30 : 0 }}
-                  whileInView={{ opacity: 1, x: 0, y: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  className="sp-service-card"
-                >
-                  <div className="sp-card-header">
-                    <h4 className="sp-card-title">{service.title}</h4>
-                  </div>
-                  <div className="sp-card-dividers">
-                    <span className="sp-divider sp-divider-primary" />
-                    <span className="sp-divider sp-divider-dark" />
-                  </div>
-                  <div className="sp-card-image-wrapper">
-                    <img src={service.image} alt={service.title} className="sp-card-image" loading="lazy" />
-                  </div>
-                  <div className="sp-card-arrow-wrap">
-                    <a href="#" className="sp-card-arrow" aria-label={`View ${service.title}`}>
-                      <ArrowUpRight size={20} />
-                    </a>
-                  </div>
-                </motion.div>
-              </Col>
-            ))}
-          </Row>
-        </Container>
-      </section>
-
-      {/* ──────── 3. Why Hire Me ──────── */}
-      <section className="sp-why-hire-section">
-        <Container>
-          <Row className="align-items-center">
-            <Col lg={6} className="mb-5 mb-lg-0 order-2 order-lg-1">
-              <motion.div
-                initial={{ opacity: 0, x: -50 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                transition={{ duration: 0.8 }}
+    {/* ── 2. Services Provided ── */}
+    <section className="sp-services-section">
+      <Container>
+        <SectionHeading subtitle="Services Offered" title="Exceptional Solutions for You" centered />
+        <Row className="g-4">
+          {services.map((s, i) => (
+            <Col lg={4} md={6} key={i}>
+              <motion.div 
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: i * 0.1 }}
+                className="service-card-fancy"
               >
-                <h2 className="sp-section-heading sp-heading-left">
-                  Why <span className="sp-highlight">Hire Me?</span>
-                </h2>
-                <p className="sp-body-text mb-4">
-                  Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. 
-                  Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. 
-                  Maecenas eget condimentum velit, sit amet feugiat lectus Lorem ipsum dolor sit amet, consectetur adipiscing elit. 
-                  Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan
-                </p>
-
-                <Row className="mb-4 g-3">
-                  {stats.map((stat, index) => (
-                    <Col sm={4} key={index}>
-                      <motion.div
-                        initial={{ opacity: 0 }}
-                        whileInView={{ opacity: 1 }}
-                        transition={{ duration: 0.5, delay: 0.1 * (index + 1) }}
-                        className="sp-stat-box"
-                      >
-                        <h2 className="sp-stat-value">
-                          <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-                        </h2>
-                        <p className="sp-stat-label">{stat.label}</p>
-                      </motion.div>
-                    </Col>
-                  ))}
-                </Row>
-
-                <motion.a
-                  href="#"
-                  className="sp-btn-primary"
-                  whileHover={{ scale: 1.05 }}
-                  whileTap={{ scale: 0.97 }}
-                >
-                  Hire Me <ArrowUpRight size={18} />
-                </motion.a>
+                <div className="sc-img-wrap">
+                  <img src={s.image} alt={s.title} />
+                  <div className="sc-icon">{s.icon}</div>
+                </div>
+                <div className="sc-content">
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                  <a href="#" className="btn-secondary-custom w-100 justify-content-center">Learn More <ArrowUpRight size={18} /></a>
+                </div>
               </motion.div>
             </Col>
-            <Col lg={6} className="order-1 order-lg-2 mb-5 mb-lg-0">
-              <motion.div
-                initial={{ opacity: 0, scale: 0.85 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                transition={{ duration: 0.8 }}
-                className="sp-hire-image-wrapper"
-              >
-                <img
-                  src="https://kits.roxthemes.com/saira/wp-content/uploads/elementor/thumbs/why-me-r4fsz7vrbfincxsykszffubz95weun8m2q906v18js.webp"
-                  alt="Why Hire Me"
-                  className="sp-hire-image"
-                />
-                <motion.div
-                  className="sp-blob sp-blob-orange"
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.3 }}
-                />
-                <motion.div
-                  className="sp-blob sp-blob-yellow"
-                  initial={{ opacity: 0, y: -30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.6, delay: 0.5 }}
-                />
-              </motion.div>
-            </Col>
-          </Row>
-        </Container>
-      </section>
+          ))}
+        </Row>
+      </Container>
+    </section>
 
-      {/* ──────── 4. My Work Skills ──────── */}
-      <section className="sp-skills-section">
-        <Container>
-          <div className="text-center mb-5">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="sp-section-heading"
-            >
-              My Work <span className="sp-highlight">Skills</span>
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="sp-subtitle"
-            >
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.
-            </motion.p>
-          </div>
-
-          <Row className="g-4">
-            {skills.map((skill, index) => (
-              <Col lg={3} md={4} sm={6} key={index}>
-                <motion.div
-                  initial={{ opacity: 0, y: 30 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  className="sp-skill-card"
-                >
-                  <img src={skill.icon} alt={skill.name} className="sp-skill-icon" />
-                  <h4 className="sp-skill-name">{skill.name}</h4>
-                  <div className="sp-skill-bar-wrapper">
-                    <div className="sp-skill-bar">
-                      <motion.div
-                        className="sp-skill-track"
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        transition={{ duration: 1.5, delay: 0.2 + index * 0.1 }}
-                      />
-                    </div>
-                    <span className="sp-skill-percent">{skill.level}%</span>
+    {/* ── 3. Why hire me ── */}
+    <section className="sp-why-hire bg-accent py-5 overflow-hidden">
+      <Container className="py-5">
+        <Row className="align-items-center g-5">
+          <Col lg={6}>
+            <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.8 }}>
+              <SectionHeading subtitle="Why Hire Me" title="Combining Creativity with Technical Prowess" />
+              <div className="benefits-list mt-4">
+                {benefits.map((b, i) => (
+                  <div key={i} className="benefit-item d-flex align-items-center gap-3 mb-3">
+                    <div className="check-icon"><CheckCircle2 size={20} /></div>
+                    <span className="fw-semibold text-secondary">{b}</span>
                   </div>
-                </motion.div>
-              </Col>
-            ))}
-          </Row>
-        </Container>
-      </section>
+                ))}
+              </div>
+              <div className="d-flex align-items-center gap-4 mt-5">
+                <div className="exp-box card-fancy p-4 border-primary">
+                  <h2 className="display-4 fw-bold text-gradient mb-0">08+</h2>
+                  <p className="mb-0 text-muted small fw-bold uppercase">Years exp</p>
+                </div>
+                <div className="cta-area">
+                  <h4 className="mb-2">Ready to start?</h4>
+                  <a href="#contact" className="text-primary fw-bold text-decoration-none d-flex align-items-center gap-2">
+                    Let's discuss project <ArrowUpRight size={18} />
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </Col>
+          <Col lg={6}>
+            <motion.div initial={{ opacity: 0, scale: 0.8 }} whileInView={{ opacity: 1, scale: 1 }} transition={{ duration: 0.8 }} className="img-stack position-relative">
+              <div className="img-fancy main-img shadow-2xl">
+                <img src="https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/portrait-of-asian-girl-with-tablet-drinks-coffee-2023-11-27-05-13-38-utc-2.png" alt="Hire me" className="w-100" />
+              </div>
+              <div className="floating-card glass p-4 rounded-4 shadow-lg d-flex align-items-center gap-3">
+                <div className="avatar-stack">
+                  <img src="https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/Team-1.png" alt="User" />
+                  <img src="https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/Team-2.png" alt="User" />
+                  <img src="https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/Team-3.png" alt="User" />
+                </div>
+                <div>
+                  <h6 className="mb-0">190+ Happy Clients</h6>
+                  <div className="rating text-warning d-flex gap-1 mt-1">
+                    {[1, 2, 3, 4, 5].map(v => <Star key={v} size={12} fill="currentColor" />)}
+                  </div>
+                </div>
+              </div>
+            </motion.div>
+          </Col>
+        </Row>
+      </Container>
+    </section>
 
-      {/* ──────── 5. Testimonials ──────── */}
-      <section className="sp-testimonials-section">
-        <Container>
-          <div className="text-center mb-5">
-            <motion.h2
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6 }}
-              className="sp-section-heading"
-            >
-              What My <span className="sp-highlight">Clients Say</span>
-            </motion.h2>
-            <motion.p
-              initial={{ opacity: 0 }}
-              whileInView={{ opacity: 1 }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="sp-subtitle"
-            >
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.
-            </motion.p>
-          </div>
 
-          <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            transition={{ duration: 0.7 }}
-          >
-            <TestimonialCarousel />
-          </motion.div>
-        </Container>
-      </section>
 
-      {/* ====== All page styles ====== */}
-      <style>{`
-        /* ─── Variables ─── */
-        .service-page {
-          --sp-primary: var(--primary-color, #f43f5e);
-          --sp-secondary: var(--secondary-color, #fb7185);
-          --sp-bg: var(--bg-dark, #ffffff);
-          --sp-bg2: var(--bg-accent, #f1f5f9);
-          --sp-card: var(--bg-card, #fafafa);
-          --sp-border: var(--border, rgba(0,0,0,0.08));
-          --sp-gray: var(--text-gray, #475569);
-          --sp-white: var(--text-white, #0f172a);
-          font-family: 'Poppins', sans-serif;
-        }
+    {/* ── 5. Testimonials ── */}
+    <section className="sp-testimonials bg-dark py-5">
+      <Container className="py-5">
+        <Row className="justify-content-center text-center mb-5">
+          <Col lg={7}>
+            <div className="eyebrow border-white-10 text-white">What Clients Say</div>
+            <h2 className="section-title text-white">Trusted by Global Brands</h2>
+          </Col>
+        </Row>
+        <Row className="g-4">
+          <Col md={6}>
+            <motion.div initial={{ opacity: 0, x: -30 }} whileInView={{ opacity: 1, x: 0 }} className="testi-card glass p-5">
+              <Quote className="text-primary mb-4" size={40} />
+              <p className="text-white opacity-75 fs-5 mb-5">
+                "Aliquam in tellus nascetur mattis diam. Risus auctor lacus nunc id eget elit. Pellentesque ultrices velit ultrices senectus consectetur nec in posuere ipsum."
+              </p>
+              <div className="d-flex align-items-center gap-3">
+                <img src="https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/vertical-shot-of-cute-pleasant-looking-woman-with-2023-11-27-05-01-37-utc.png" alt="User" className="rounded-circle" width="60" />
+                <div>
+                  <h5 className="text-white mb-0">Adrienne Flatley</h5>
+                  <p className="text-primary small mb-0">CEO, Tech Innovators</p>
+                </div>
+              </div>
+            </motion.div>
+          </Col>
+          <Col md={6}>
+            <motion.div initial={{ opacity: 0, x: 30 }} whileInView={{ opacity: 1, x: 0 }} className="testi-card glass p-5">
+              <Quote className="text-primary mb-4" size={40} />
+              <p className="text-white opacity-75 fs-5 mb-5">
+                "Aliquam in tellus nascetur mattis diam. Risus auctor lacus nunc id eget elit. Pellentesque ultrices velit ultrices senectus consectetur nec in posuere ipsum."
+              </p>
+              <div className="d-flex align-items-center gap-3">
+                <img src="https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/glad-female-student-has-afro-hairstyle-broad-smil-2023-11-27-04-53-19-utc-1.png" alt="User" className="rounded-circle" width="60" />
+                <div>
+                  <h5 className="text-white mb-0">Julia McCullough</h5>
+                  <p className="text-primary small mb-0">Product Manager, Future Vision</p>
+                </div>
+              </div>
+            </motion.div>
+          </Col>
+        </Row>
+      </Container>
+    </section>
 
-        /* ─── Page Header ─── */
-        .sp-page-header {
-          position: relative;
-          background: var(--sp-bg2);
-          padding: 100px 0 60px;
-          overflow: hidden;
-          border-bottom: 1px solid var(--sp-border);
-        }
-        .sp-header-gradient-left {
-          position: absolute;
-          left: -120px;
-          top: -60px;
-          width: 350px;
-          height: 350px;
-          background: var(--sp-primary);
-          filter: blur(160px);
-          opacity: 0.12;
-          border-radius: 50%;
-          pointer-events: none;
-        }
-        .sp-header-gradient-right {
-          position: absolute;
-          right: -100px;
-          bottom: -80px;
-          width: 280px;
-          height: 280px;
-          background: var(--sp-secondary);
-          filter: blur(140px);
-          opacity: 0.1;
-          border-radius: 50%;
-          pointer-events: none;
-        }
-        .sp-page-title {
-          font-family: 'Outfit', sans-serif;
-          font-size: 3.8rem;
-          font-weight: 800;
-          color: var(--sp-white);
-          margin-bottom: 16px;
-          letter-spacing: -1px;
-        }
-        .sp-breadcrumb {
-          list-style: none;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 8px;
-          padding: 0;
-          margin: 0;
-          font-size: 0.95rem;
-        }
-        .sp-breadcrumb a {
-          color: var(--sp-gray);
-          text-decoration: none;
-          transition: color 0.3s;
-        }
-        .sp-breadcrumb a:hover { color: var(--sp-primary); }
-        .sp-separator { color: var(--sp-primary); display: flex; align-items: center; }
-        .sp-active { color: var(--sp-primary); font-weight: 600; }
+    {/* ─── Page Styles ─── */}
+    <style>{`
+      .service-page {
+        background-color: var(--bg-main);
+      }
 
-        /* ─── Section Common ─── */
-        .sp-section-heading {
-          font-family: 'Outfit', sans-serif;
-          font-size: 2.6rem;
-          font-weight: 800;
-          color: var(--sp-white);
-          margin-bottom: 12px;
-        }
-        .sp-heading-left { text-align: left; }
-        .sp-highlight {
-          background: linear-gradient(135deg, var(--sp-primary), var(--sp-secondary));
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-        }
-        .sp-subtitle {
-          color: var(--sp-gray);
-          max-width: 600px;
-          margin: 0 auto;
-          font-size: 0.95rem;
-          line-height: 1.7;
-        }
-        .sp-body-text {
-          color: var(--sp-gray);
-          font-size: 0.95rem;
-          line-height: 1.8;
-        }
+      .sp-header {
+        background: var(--bg-accent);
+        padding: 160px 0 100px;
+        position: relative;
+        overflow: hidden;
+      }
 
-        /* ─── Services Grid ─── */
-        .sp-services-section {
-          background: var(--sp-bg);
-          padding: 100px 0;
-        }
-        .sp-service-card {
-          background: var(--sp-card);
-          border: 1px solid var(--sp-border);
-          border-radius: 20px;
-          padding: 28px 24px;
-          position: relative;
-          overflow: hidden;
-          transition: all 0.4s cubic-bezier(.25,.8,.25,1);
-          height: 100%;
-          display: flex;
-          flex-direction: column;
-        }
-        .sp-service-card:hover {
-          border-color: var(--sp-primary);
-          transform: translateY(-8px);
-          box-shadow: 0 20px 50px rgba(255,107,0,0.08);
-        }
-        .sp-card-header {
-          margin-bottom: 16px;
-        }
-        .sp-card-title {
-          font-family: 'Outfit', sans-serif;
-          font-size: 1.35rem;
-          font-weight: 700;
-          color: var(--sp-white);
-          margin: 0;
-        }
-        .sp-card-dividers {
-          display: flex;
-          gap: 6px;
-          margin-bottom: 20px;
-        }
-        .sp-divider {
-          height: 3px;
-          border-radius: 3px;
-          flex: 1;
-        }
-        .sp-divider-primary { background: var(--sp-primary); }
-        .sp-divider-dark { background: #333; }
-        .sp-card-image-wrapper {
-          width: 100%;
-          height: 200px;
-          border-radius: 14px;
-          overflow: hidden;
-          flex-grow: 1;
-        }
-        .sp-card-image {
-          width: 100%;
-          height: 100%;
-          object-fit: cover;
-          transition: transform 0.5s ease;
-        }
-        .sp-service-card:hover .sp-card-image {
-          transform: scale(1.08);
-        }
-        .sp-card-arrow-wrap {
-          position: absolute;
-          bottom: 24px;
-          right: 24px;
-          z-index: 2;
-        }
-        .sp-card-arrow {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          width: 44px;
-          height: 44px;
-          border-radius: 50%;
-          background: var(--sp-primary);
-          color: var(--sp-white);
-          text-decoration: none;
-          transition: all 0.35s ease;
-          box-shadow: 0 4px 15px rgba(255,107,0,0.35);
-        }
-        .sp-card-arrow:hover {
-          background: var(--sp-white);
-          color: var(--sp-primary);
-          transform: rotate(45deg);
-        }
+      .sp-glow {
+        position: absolute;
+        width: 400px;
+        height: 400px;
+        border-radius: 50%;
+        filter: blur(140px);
+        opacity: 0.15;
+        z-index: 0;
+      }
+      .sp-glow-l { background: var(--primary); top: -100px; left: -100px; }
+      .sp-glow-r { background: var(--accent); bottom: -100px; right: -100px; }
 
-        /* ─── Why Hire Me ─── */
-        .sp-why-hire-section {
-          background: var(--sp-bg2);
-          padding: 100px 0;
-        }
-        .sp-stat-box {
-          padding: 12px 0;
-        }
-        .sp-stat-value {
-          font-family: 'Outfit', sans-serif;
-          font-size: 2.4rem;
-          font-weight: 800;
-          background: linear-gradient(135deg, var(--sp-primary), var(--sp-secondary));
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          margin-bottom: 2px;
-        }
-        .sp-stat-label {
-          color: var(--sp-gray);
-          font-size: 0.85rem;
-          margin: 0;
-        }
-        .sp-btn-primary {
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          background: var(--sp-primary);
-          color: var(--sp-white);
-          border: 2px solid var(--sp-primary);
-          padding: 14px 32px;
-          border-radius: 50px;
-          font-weight: 600;
-          font-size: 0.95rem;
-          text-decoration: none;
-          transition: all 0.35s ease;
-          cursor: pointer;
-        }
-        .sp-btn-primary:hover {
-          background: var(--sp-white);
-          color: var(--sp-primary);
-          border-color: var(--sp-white);
-          transform: translateY(-3px);
-        }
+      .sp-breadcrumb {
+        list-style: none;
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        padding: 0;
+        margin: 0;
+        font-weight: 500;
+        color: var(--text-secondary);
+      }
+      .sp-breadcrumb a { color: inherit; text-decoration: none; transition: 0.3s; }
+      .sp-breadcrumb a:hover { color: var(--primary); }
+      .sp-sep { color: var(--primary); }
+      .sp-active { color: var(--primary); weight: 700; }
 
-        /* hire image */
-        .sp-hire-image-wrapper {
-          position: relative;
-          display: flex;
-          justify-content: center;
-          align-items: center;
-        }
-        .sp-hire-image {
-          width: 100%;
-          max-width: 500px;
-          border-radius: 20px;
-          position: relative;
-          z-index: 2;
-        }
-        .sp-blob {
-          position: absolute;
-          border-radius: 50%;
-          pointer-events: none;
-          z-index: 1;
-        }
-        .sp-blob-orange {
-          width: 190px;
-          height: 190px;
-          background: var(--sp-primary);
-          opacity: 0.5;
-          bottom: -30px;
-          left: 20px;
-        }
-        .sp-blob-yellow {
-          width: 130px;
-          height: 130px;
-          background: var(--sp-secondary);
-          opacity: 0.5;
-          top: -20px;
-          right: 30px;
-        }
+      .service-card-fancy {
+        background: var(--bg-card);
+        border: 1px solid var(--border);
+        border-radius: 32px;
+        overflow: hidden;
+        height: 100%;
+        transition: all 0.4s ease;
+      }
+      .service-card-fancy:hover {
+        transform: translateY(-10px);
+        box-shadow: var(--shadow-xl);
+        border-color: var(--primary);
+      }
 
-        /* ─── Skills ─── */
-        .sp-skills-section {
-          background: var(--sp-bg);
-          padding: 100px 0;
-        }
-        .sp-skill-card {
-          background: var(--sp-card);
-          border: 1px solid var(--sp-border);
-          border-radius: 20px;
-          padding: 30px 24px;
-          text-align: center;
-          transition: all 0.35s ease;
-          height: 100%;
-        }
-        .sp-skill-card:hover {
-          border-color: var(--sp-primary);
-          transform: translateY(-6px);
-          box-shadow: 0 16px 40px rgba(255,107,0,0.06);
-        }
-        .sp-skill-icon {
-          width: 56px;
-          height: 56px;
-          margin-bottom: 14px;
-          object-fit: contain;
-        }
-        .sp-skill-name {
-          font-family: 'Outfit', sans-serif;
-          font-size: 1.1rem;
-          font-weight: 700;
-          color: var(--sp-white);
-          margin-bottom: 18px;
-        }
-        .sp-skill-bar-wrapper {
-          position: relative;
-        }
-        .sp-skill-bar {
-          height: 8px;
-          background: #2a2a2a;
-          border-radius: 8px;
-          overflow: hidden;
-        }
-        .sp-skill-track {
-          height: 100%;
-          background: linear-gradient(90deg, var(--sp-primary), var(--sp-secondary));
-          border-radius: 8px;
-        }
-        .sp-skill-percent {
-          position: absolute;
-          right: 0;
-          top: -26px;
-          font-size: 0.85rem;
-          font-weight: 700;
-          color: var(--sp-primary);
-        }
+      .sc-img-wrap {
+        position: relative;
+        height: 240px;
+        overflow: hidden;
+      }
+      .sc-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.6s ease;
+      }
+      .service-card-fancy:hover .sc-img-wrap img {
+        transform: scale(1.1);
+      }
+      .sc-icon {
+        position: absolute;
+        bottom: 20px;
+        right: 20px;
+        width: 64px;
+        height: 64px;
+        background: var(--white);
+        color: var(--primary);
+        border-radius: 16px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: var(--shadow-lg);
+      }
 
-        /* ─── Testimonials ─── */
-        .sp-testimonials-section {
-          background: var(--sp-bg2);
-          padding: 100px 0;
-        }
-        .sp-carousel-wrapper {
-          overflow: hidden;
-          position: relative;
-        }
-        .sp-carousel-track {
-          display: flex;
-          transition: transform 0.5s cubic-bezier(.25,.8,.25,1);
-        }
-        .sp-carousel-slide {
-          padding: 0 12px;
-          box-sizing: border-box;
-        }
-        .sp-testimonial-card {
-          background: var(--sp-card);
-          border: 1px solid var(--sp-border);
-          border-radius: 20px;
-          padding: 30px 28px;
-          transition: all 0.35s ease;
-          height: 100%;
-        }
-        .sp-testimonial-card:hover {
-          border-color: var(--sp-primary);
-          transform: translateY(-5px);
-        }
-        .sp-stars {
-          display: flex;
-          gap: 3px;
-          margin-bottom: 18px;
-        }
-        .sp-testimonial-body {}
-        .sp-testimonial-bio {
-          display: flex;
-          align-items: center;
-          justify-content: space-between;
-          margin-bottom: 18px;
-        }
-        .sp-bio-details {
-          display: flex;
-          align-items: center;
-          gap: 12px;
-        }
-        .sp-avatar {
-          width: 52px;
-          height: 52px;
-          border-radius: 50%;
-          object-fit: cover;
-          border: 2px solid var(--sp-border);
-        }
-        .sp-profile-info strong {
-          color: var(--sp-white);
-          font-family: 'Outfit', sans-serif;
-          font-size: 1rem;
-          display: block;
-        }
-        .sp-profile-info p {
-          color: var(--sp-gray);
-          font-size: 0.8rem;
-          margin: 0;
-        }
-        .sp-quote-icon {
-          color: var(--sp-primary);
-          opacity: 0.25;
-        }
-        .sp-testimonial-text {
-          color: var(--sp-gray);
-          font-size: 0.92rem;
-          line-height: 1.7;
-          font-style: italic;
-          margin: 0;
-        }
-        .sp-carousel-controls {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          gap: 16px;
-          margin-top: 36px;
-        }
-        .sp-carousel-btn {
-          width: 42px;
-          height: 42px;
-          border-radius: 50%;
-          border: 1px solid var(--sp-border);
-          background: var(--sp-card);
-          color: var(--sp-white);
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          cursor: pointer;
-          transition: all 0.3s ease;
-        }
-        .sp-carousel-btn:hover:not(:disabled) {
-          background: var(--sp-primary);
-          border-color: var(--sp-primary);
-        }
-        .sp-carousel-btn:disabled {
-          opacity: 0.3;
-          cursor: not-allowed;
-        }
-        .sp-carousel-dots {
-          display: flex;
-          gap: 8px;
-        }
-        .sp-dot {
-          width: 10px;
-          height: 10px;
-          border-radius: 50%;
-          border: none;
-          background: #333;
-          cursor: pointer;
-          transition: all 0.3s ease;
-          padding: 0;
-        }
-        .sp-dot.active {
-          background: var(--sp-primary);
-          width: 28px;
-          border-radius: 10px;
-        }
+      .sc-content {
+        padding: 2rem;
+      }
+      .sc-content h3 { margin-bottom: 1rem; }
+      .sc-content p { color: var(--text-secondary); margin-bottom: 2rem; }
 
-        /* ─── Responsive ─── */
-        @media (max-width: 991px) {
-          .sp-page-title { font-size: 2.8rem; }
-          .sp-section-heading { font-size: 2rem; }
-          .sp-stat-value { font-size: 1.8rem; }
-          .sp-hire-image { max-width: 100%; }
-        }
-        @media (max-width: 767px) {
-          .sp-page-title { font-size: 2.2rem; }
-          .sp-section-heading { font-size: 1.6rem; }
-          .sp-page-header { padding: 80px 0 40px; }
-          .sp-services-section,
-          .sp-why-hire-section,
-          .sp-skills-section,
-          .sp-testimonials-section { padding: 60px 0; }
-          .sp-stat-value { font-size: 1.5rem; }
-          .sp-card-image-wrapper { height: 180px; }
-        }
-      `}</style>
-    </div>
-  );
-};
+      .check-icon {
+        color: var(--primary);
+      }
+
+      .floating-card {
+        position: absolute;
+        bottom: 30px;
+        left: -40px;
+        min-width: 260px;
+      }
+      .avatar-stack {
+        display: flex;
+        margin-left: 10px;
+      }
+      .avatar-stack img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 2px solid white;
+        margin-left: -10px;
+      }
+
+      .pricing-card-fancy {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-radius: 32px;
+        padding: 3rem;
+        height: 100%;
+        position: relative;
+        transition: all 0.4s ease;
+      }
+      .pricing-card-fancy.recommended {
+        border-color: var(--primary);
+        box-shadow: var(--shadow-xl);
+        background: var(--bg-accent);
+      }
+      .rec-tag {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background: var(--primary);
+        color: white;
+        padding: 4px 12px;
+        border-radius: 100px;
+        font-size: 0.7rem;
+        font-weight: 700;
+        text-transform: uppercase;
+      }
+
+      .price-tag {
+        margin-bottom: 2rem;
+        display: flex;
+        align-items: baseline;
+      }
+      .currency { font-size: 1.5rem; font-weight: 700; color: var(--primary); }
+      .amount { font-size: 3.5rem; font-weight: 800; line-height: 1; }
+      .period { color: var(--text-muted); font-weight: 500; }
+
+      .feat-list {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 3rem;
+      }
+      .feat-list li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 1rem;
+        color: var(--text-secondary);
+      }
+      .feat-list li svg { color: var(--primary); }
+
+      .testi-card {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 32px;
+        height: 100%;
+        backdrop-filter: blur(10px);
+      }
+
+      .bg-dark { background-color: #0f172a !important; }
+
+      @media (max-width: 768px) {
+        .floating-card { position: relative; left: 0; margin-top: 20px; }
+      }
+    `}</style>
+  </div>
+);
 
 export default ServicePage;

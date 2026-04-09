@@ -34,9 +34,7 @@ const Blog = () => {
         <div className="d-flex flex-wrap justify-content-between align-items-end mb-5">
           <div className="section-title text-start mb-0">
             <h2 className="display-5 fw-bold">From My <span className="text-primary-custom">Blog Post</span></h2>
-            <p className="text-gray" style={{ maxWidth: '600px' }}>
-              Lorem ipsum dolor sit amet, consectetur adipiscing elit. Ut elit tellus, luctus nec ullamcorper mattis, pulvinar dapibus leo.
-            </p>
+          
           </div>
           <a href="#" className="btn-primary-custom mb-3 mb-lg-0">
             See All <ArrowUpRight size={18} />

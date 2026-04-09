@@ -1,152 +1,150 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Github, Twitter, Linkedin } from 'lucide-react';
+import { Mail, Circle } from 'lucide-react';
 
 const Hero = () => {
   return (
-    <section id="home" className="hero-section position-relative">
-      <div className="hero-glow"></div>
+    <section id="home" className="hero-section">
       <Container>
-        <Row className="align-items-center min-vh-100">
-          <Col lg={7} md={12}>
+        <Row className="align-items-center min-vh-100 g-5">
+          <Col lg={6} className="order-2 order-lg-1">
             <motion.div
-              initial={{ opacity: 0, x: -30 }}
-              animate={{ opacity: 1, x: 0 }}
-              transition={{ duration: 1, ease: "easeOut" }}
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: "easeOut" }}
             >
-              <div className="badge-modern mb-4">
-                <span className="live-dot"></span> Available for Projects
-              </div>
-              <h1 className="hero-title mb-4">
-                Designing <span className="text-gradient">Digital</span> <br />
-                Futures Today
+              <div className="eyebrow">Welcome to Saira's World</div>
+              <h1 className="section-title">
+                Bringing Ideas to Life, <br />
+                <span className="text-gradient">One Design at a Time</span>
               </h1>
-              <p className="hero-description mb-5">
-                I'm Saira Karim, a Senior UI/UX Designer dedicated to crafting 
-                immersive, high-conversion interfaces for next-generation platforms.
+              <p className="text-secondary mb-5 fs-5 max-w-lg">
+                I am a dedicated UI/UX designer focused on creating intuitive digital 
+                products that bridge the gap between business goals and user needs.
               </p>
               
-              <div className="d-flex flex-wrap gap-3 mb-5">
-                <a href="#portfolio" className="btn-primary-custom">
-                  Explore Work <ArrowUpRight size={20} />
+              <div className="d-flex flex-wrap gap-3">
+                <a href="#contact" className="btn-primary-custom">
+                  <Mail size={18} /> Hire Me
                 </a>
-                <a href="#contact" className="btn-secondary-custom">
-                  Let's Talk
-                </a>
-              </div>
-
-              <div className="social-links d-flex gap-4">
-                <a href="#"><Twitter size={20} /></a>
-                <a href="#"><Github size={20} /></a>
-                <a href="#"><Linkedin size={20} /></a>
               </div>
             </motion.div>
           </Col>
-          <Col lg={5} md={12} className="text-center mt-5 mt-lg-0">
+          
+          <Col lg={6} className="order-1 order-lg-2">
             <motion.div
               initial={{ opacity: 0, scale: 0.9 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ duration: 1, ease: "easeOut" }}
-              className="hero-media"
+              className="hero-image-container"
             >
-              <div className="image-frame">
+              <div className="main-image-wrapper">
                 <img 
-                  src="https://kits.roxthemes.com/saira/wp-content/uploads/2024/09/Hero.png" 
+                  src="https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/young-smiling-asia-woman-with-tablet-standing-on-2023-11-27-05-04-23-utc-1.png" 
                   alt="Saira Karim" 
-                  className="img-fluid"
+                  className="img-fluid main-hero-img"
                 />
+                
+                <motion.div 
+                  initial={{ x: 50, opacity: 0 }}
+                  animate={{ x: 0, opacity: 1 }}
+                  transition={{ delay: 0.5, duration: 0.6 }}
+                  className="floating-card info-card"
+                >
+                  <div className="d-flex align-items-center gap-3">
+                    <img 
+                      src="https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/portrait-of-asian-girl-with-tablet-drinks-coffee-2023-11-27-05-13-38-utc.png" 
+                      alt="Avatar"
+                      className="avatar-img"
+                    />
+                    <div>
+                      <h4 className="m-0 fs-6">Saira Karim</h4>
+                      <p className="m-0 text-muted xsmall d-flex align-items-center gap-1">
+                        <Circle size={8} fill="currentColor" className="text-success" /> 
+                        Available for freelance
+                      </p>
+                    </div>
+                  </div>
+                </motion.div>
+                
+                <div className="decoration-circle pulse"></div>
               </div>
             </motion.div>
           </Col>
         </Row>
       </Container>
+
       <style>{`
         .hero-section {
-          padding: 0;
-          overflow: hidden;
+          padding-top: 50px;
+          background: radial-gradient(circle at 90% 10%, rgba(244, 63, 94, 0.05) 0%, transparent 40%);
         }
-        .hero-glow {
-          position: absolute;
-          top: -20%;
-          right: -10%;
-          width: 600px;
-          height: 600px;
-          background: radial-gradient(circle, rgba(244, 63, 94, 0.08) 0%, transparent 70%);
-          z-index: 0;
-          pointer-events: none;
+        .max-w-lg {
+          max-width: 500px;
         }
-        .badge-modern {
-          display: inline-flex;
+        .hero-image-container {
+          position: relative;
+          display: flex;
+          justify-content: center;
           align-items: center;
-          gap: 10px;
-          padding: 8px 20px;
-          background: var(--bg-card);
-          border: 1px solid var(--border);
-          border-radius: 100px;
-          font-size: 0.85rem;
-          font-weight: 500;
-          color: var(--text-gray);
         }
-        .live-dot {
-          width: 8px;
-          height: 8px;
-          background-color: var(--primary-color);
-          border-radius: 50%;
-          box-shadow: 0 0 10px var(--primary-color);
-          animation: pulse 2s infinite;
-        }
-        @keyframes pulse {
-          0% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0.4); }
-          70% { box-shadow: 0 0 0 10px rgba(244, 63, 94, 0); }
-          100% { box-shadow: 0 0 0 0 rgba(244, 63, 94, 0); }
-        }
-        .hero-title {
-          font-size: clamp(3rem, 8vw, 5.5rem);
-          line-height: 1.05;
-          font-weight: 800;
-          color: var(--text-white);
-          letter-spacing: -2px;
-        }
-        .hero-description {
-          font-size: 1.25rem;
-          color: var(--text-gray);
-          max-width: 550px;
-          line-height: 1.6;
-        }
-        .hero-media {
+        .main-image-wrapper {
           position: relative;
+          z-index: 1;
         }
-        .image-frame {
+        .main-hero-img {
           position: relative;
-          padding: 20px;
-          border-radius: 40px;
-          background: var(--bg-card);
-          border: 1px solid var(--border);
-          display: inline-block;
-          box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+          z-index: 2;
+          filter: drop-shadow(0 20px 40px rgba(0,0,0,0.1));
         }
-        .image-frame img {
+        .floating-card {
+          position: absolute;
+          bottom: 10%;
+          right: -5%;
+          background: white;
+          padding: 15px 25px;
           border-radius: 20px;
-          transition: transform 0.5s ease;
+          box-shadow: 0 15px 50px rgba(0,0,0,0.1);
+          z-index: 3;
+          border: 1px solid rgba(0,0,0,0.05);
         }
-        .image-frame:hover img {
-          transform: scale(1.02);
+        .avatar-img {
+          width: 48px;
+          height: 48px;
+          border-radius: 12px;
+          object-fit: cover;
         }
-        .social-links a {
-          color: var(--text-muted);
-          transition: all 0.3s ease;
-          background: var(--bg-card);
-          padding: 12px;
+        .xsmall {
+          font-size: 0.7rem;
+          font-weight: 600;
+          text-transform: uppercase;
+          letter-spacing: 0.5px;
+        }
+        .decoration-circle {
+          position: absolute;
+          top: 10%;
+          left: -5%;
+          width: 120px;
+          height: 120px;
+          background: linear-gradient(135deg, var(--primary), var(--accent));
           border-radius: 50%;
-          border: 1px solid var(--border);
+          opacity: 0.1;
+          z-index: 0;
         }
-        .social-links a:hover {
-          color: white;
-          border-color: var(--primary-color);
-          background: var(--primary-color);
-          transform: translateY(-3px);
-          box-shadow: 0 10px 20px rgba(244, 63, 94, 0.2);
+        .pulse {
+          animation: pulse-animation 4s infinite;
+        }
+        @keyframes pulse-animation {
+          0% { transform: scale(1); opacity: 0.1; }
+          50% { transform: scale(1.1); opacity: 0.2; }
+          100% { transform: scale(1); opacity: 0.1; }
+        }
+        @media (max-width: 991px) {
+          .hero-section { padding-top: 100px; text-align: center; }
+          .max-w-lg { margin: 0 auto; }
+          .d-flex { justify-content: center; }
+          .floating-card { right: 5%; bottom: 5%; }
         }
       `}</style>
     </section>
@@ -154,3 +152,4 @@ const Hero = () => {
 };
 
 export default Hero;
+

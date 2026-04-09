@@ -1,69 +1,57 @@
 import React from 'react';
 import { Container, Row, Col } from 'react-bootstrap';
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Layout, Code, Smartphone, Rocket, Search, Edit3 } from 'lucide-react';
+import { Mail } from 'lucide-react';
 
 const services = [
   {
-    title: "UI/UX Design",
-    description: "Creating beautiful, intuitive, and user-centered digital experiences for web and mobile.",
-    icon: <Layout size={32} />,
+    title: "UI Design",
+    description: "Molestie sed viverra turpis sit nulla id enim cras adipiscing elit vestibulum.",
+    image: "https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/team-of-ui-ux-web-designer-are-working-together-to-2024-02-16-02-58-23-utc-1.jpg",
   },
   {
-    title: "Web Design",
-    description: "Modern and responsive website designs that convert visitors into loyal customers.",
-    icon: <Edit3 size={32} />,
+    title: "Graphic Design",
+    description: "Molestie sed viverra turpis sit nulla id enim cras adipiscing elit vestibulum.",
+    image: "https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/business-team-working-on-a-plan-2023-11-27-05-27-35-utc-1.jpg",
   },
   {
-    title: "Development",
-    description: "Building fast, scalable, and secure web applications using the latest technologies.",
-    icon: <Code size={32} />,
-  },
-  {
-    title: "App Design",
-    description: "Sleek and functional mobile application designs for both iOS and Android platforms.",
-    icon: <Smartphone size={32} />,
-  },
-  {
-    title: "Digital Growth",
-    description: "Strategic solutions to help your business scale and reach new heights in the digital space.",
-    icon: <Rocket size={32} />,
-  },
-  {
-    title: "SEO Strategy",
-    description: "Optimizing your digital presence to rank higher and attract more organic traffic.",
-    icon: <Search size={32} />,
+    title: "Web Development",
+    description: "Molestie sed viverra turpis sit nulla id enim cras adipiscing elit vestibulum.",
+    image: "https://hirealea.tokotema.xyz/wp-content/uploads/2025/10/website-development-2023-11-27-05-15-23-utc-1.jpg",
   }
 ];
 
 const Services = () => {
   return (
-    <section id="services" className="services-section py-section">
+    <section id="services" className="services-section">
       <Container>
-        <div className="section-header text-center mb-5 pb-4">
-          <span className="eyebrow">Solutions</span>
-          <h2 className="title-modern mt-3">Digital <span className="text-gradient">Services</span></h2>
+        <div className="d-flex flex-wrap justify-content-between align-items-end mb-5 gap-4">
+          <div className="section-header mb-0">
+            <div className="eyebrow">Services Offered</div>
+            <h2 className="section-title mb-0">High-End Digital <br /><span className="text-gradient">Solutions</span></h2>
+          </div>
+          <a href="#contact" className="btn-primary-custom mb-2">
+            <Mail size={18} /> Hire Me
+          </a>
         </div>
         
         <Row className="g-4">
           {services.map((service, index) => (
-            <Col lg={4} md={6} key={index}>
+            <Col lg={4} key={index}>
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
+                initial={{ opacity: 0, y: 30 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                className="service-bento-card h-100"
+                transition={{ duration: 0.6, delay: index * 0.1 }}
+                viewport={{ once: true }}
+                className="service-card-new"
               >
-                <div className="service-icon-wrap">
-                  <div className="icon-glow"></div>
-                  {service.icon}
+                <div className="service-image-wrap">
+                  <img src={service.image} alt={service.title} className="service-img" />
                 </div>
-                <h3 className="service-title-modern">{service.title}</h3>
-                <p className="service-desc">{service.description}</p>
-                <div className="service-footer">
-                  <a href="/services" className="learn-more">
-                    Explore <ArrowUpRight size={18} />
-                  </a>
+                <div className="service-body">
+                  <h3 className="fs-4 fw-800 mb-3">{service.title}</h3>
+                  <p className="text-secondary mb-4">{service.description}</p>
+                  <a href="#" className="btn-secondary-custom w-100 justify-content-center">Know More</a>
                 </div>
               </motion.div>
             </Col>
@@ -71,96 +59,37 @@ const Services = () => {
         </Row>
       </Container>
       <style>{`
-        .service-bento-card {
+        .service-card-new {
           background: var(--bg-card);
           border: 1px solid var(--border);
-          padding: 40px;
           border-radius: 32px;
+          overflow: hidden;
+          height: 100%;
           transition: all 0.4s ease;
-          display: flex;
-          flex-direction: column;
-          position: relative;
+        }
+        .service-card-new:hover {
+          transform: translateY(-10px);
+          box-shadow: var(--shadow-xl);
+          border-color: var(--primary);
+        }
+        .service-image-wrap {
+          height: 250px;
           overflow: hidden;
         }
-        .service-bento-card::before {
-          content: "";
-          position: absolute;
-          top: 0;
-          left: 0;
-          width: 100%;
-          height: 4px;
-          background: var(--primary-color);
-          opacity: 0;
-          transition: opacity 0.4s ease;
-        }
-        .service-bento-card:hover {
-          background: var(--bg-accent);
-          transform: translateY(-5px);
-          box-shadow: 0 20px 40px rgba(0,0,0,0.4);
-        }
-        .service-bento-card:hover::before {
-          opacity: 1;
-        }
-        .service-icon-wrap {
-          margin-bottom: 35px;
-          display: inline-flex;
-          align-items: center;
-          justify-content: center;
-          width: 60px;
-          height: 60px;
-          background: var(--bg-accent);
-          border: 1px solid var(--border);
-          border-radius: 16px;
-          position: relative;
-          color: var(--primary-color);
-          z-index: 1;
-        }
-        .icon-glow {
-          position: absolute;
+        .service-img {
           width: 100%;
           height: 100%;
-          background: var(--primary-color);
-          filter: blur(20px);
-          opacity: 0;
-          border-radius: 50%;
-          transition: opacity 0.4s ease;
-          z-index: -1;
+          object-fit: cover;
+          transition: transform 0.6s ease;
         }
-        .service-bento-card:hover .icon-glow {
-          opacity: 0.3;
+        .service-card-new:hover .service-img {
+          transform: scale(1.1);
         }
-        .service-bento-card:hover .service-icon-wrap {
-          color: var(--text-white);
-          border-color: var(--primary-color);
+        .service-body {
+          padding: 40px;
         }
-        .service-title-modern {
-          font-size: 1.6rem;
-          font-weight: 800;
-          margin-bottom: 15px;
-          color: var(--text-white);
-        }
-        .service-desc {
-          color: var(--text-gray);
-          line-height: 1.6;
-          margin-bottom: 30px;
-          flex-grow: 1;
-        }
-        .service-footer {
-          margin-top: auto;
-        }
-        .learn-more {
-          color: var(--text-white);
-          text-decoration: none;
-          font-weight: 700;
-          font-size: 0.95rem;
-          display: inline-flex;
-          align-items: center;
-          gap: 8px;
-          transition: all 0.3s ease;
-        }
-        .learn-more:hover {
-          color: var(--primary-color);
-          gap: 12px;
+        @media (max-width: 991px) {
+          .service-body { padding: 30px; }
         }
       `}</style>
     </section>
@@ -168,3 +97,4 @@ const Services = () => {
 };
 
 export default Services;
+

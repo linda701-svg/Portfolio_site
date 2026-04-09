@@ -8,7 +8,6 @@ import Services from './sections/Services';
 import WhyHireMe from './sections/WhyHireMe';
 import Skills from './sections/Skills';
 import Portfolio from './sections/Portfolio';
-import Testimonials from './sections/Testimonials';
 import Blog from './sections/Blog';
 import Contact from './sections/Contact';
 import Footer from './components/common/Footer';
@@ -27,7 +26,6 @@ const HomePage = () => (
     <WhyHireMe />
     <Skills />
     <Portfolio />
-    <Testimonials />
     <Blog />
     <Contact />
   </main>
